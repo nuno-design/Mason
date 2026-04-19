@@ -366,6 +366,23 @@ export function DotGridInfraBg() {
   // Wake draw loop when pan changes (dots need repositioning)
   useEffect(() => { wake() }, [pan, wake])
 
+  // Auto-ripple from center on mount to hint at the interactive dot grid
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const el = containerRef.current
+      if (el) {
+        const rect = el.getBoundingClientRect()
+        ripplesRef.current.push({
+          birth: performance.now(),
+          cx: rect.width / 2,
+          cy: rect.height / 2,
+        })
+        wake()
+      }
+    }, 800)
+    return () => clearTimeout(timer)
+  }, [wake])
+
   // Pan / drag / ripple mouse handling
   useEffect(() => {
     function handleMouseMove(e: MouseEvent) {

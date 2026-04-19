@@ -157,9 +157,9 @@ export function InfraNode({
     <motion.div
       ref={nodeRef}
       className={cn(
-        "absolute flex w-[200px] flex-col rounded-xl border border-border/50 bg-card backdrop-blur-md p-3.5 shadow-sm select-none hover:border-muted-foreground/20 hover:shadow-lg hover:bg-card-foreground/6",
-        isDraggingState ? "cursor-grabbing" : "cursor-grab",
-        isSelected && "border-muted-foreground/40 shadow-lg bg-card-foreground/5",
+        "absolute flex w-[200px] flex-col rounded-xl border border-border/50 bg-card backdrop-blur-md p-3.5 shadow-sm select-none hover:border-muted-foreground/30 hover:shadow-lg hover:bg-card-foreground/6",
+        isDraggingState ? "cursor-grabbing" : "cursor-pointer",
+        isSelected && "border-muted-foreground/30 shadow-lg bg-card-foreground/6",
         dimmed && "opacity-60",
       )}
       style={{ left: position.x, top: position.y }}
@@ -180,7 +180,7 @@ export function InfraNode({
       }}
     >
       <div className="flex items-start justify-between">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-muted-foreground/10 backdrop-blur-sm bg-foreground/4">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-muted-foreground/6 backdrop-blur-sm bg-foreground/4">
           <Icon className="size-[16px] text-primary" />
         </div>
         <span className="relative mt-0.5 flex size-1.5 items-center justify-center">

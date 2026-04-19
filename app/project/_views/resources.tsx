@@ -298,13 +298,16 @@ function InspectorTable({ rows }: { rows: InspectorRow[] }) {
 function ConfigPanel({ resource, onConfigChange }: { resource: Resource; onConfigChange: (updates: Partial<Resource>) => void }) {
   const config = getResourceTypeConfig(resource.type)
   const allFields = config.tabs.flatMap((t) => t.fields)
-  const [values, setValues] = React.useState<Record<string, string | boolean>>(() => {
+  const [values, setValues] = React.useState<Record<string, string | boolean>>({})
+
+  // Reset values when resource or type changes
+  React.useEffect(() => {
     const defaults: Record<string, string | boolean> = {}
     for (const field of allFields) {
       defaults[field.key] = field.defaultValue
     }
-    return defaults
-  })
+    setValues(defaults)
+  }, [resource.id, resource.type])
 
   function handleChange(field: ConfigField, value: string | boolean) {
     const next = { ...values, [field.key]: value }
@@ -925,7 +928,7 @@ export function ResourcesTab({ app, appId, isActive }: { app: DemoApp; appId: st
                 <div className="shrink-0 space-y-3 p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex size-8 items-center justify-center rounded-md bg-card-foreground/5">
+                      <div className="flex size-8 items-center justify-center rounded-md bg-secondary">
                         {(() => {
                           const Icon = iconMap[selectedResource.icon] ?? Database
                           return <Icon className="size-4 text-primary" />
@@ -1005,7 +1008,7 @@ export function ResourcesTab({ app, appId, isActive }: { app: DemoApp; appId: st
                   </button>
                 </div>
                 <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-6 pb-16">
-                  <MousePointerClick className="size-8 text-muted-foreground/50" />
+                  <MousePointerClick className="size-6 text-muted-foreground" strokeWidth={1.5} />
                   <p className="text-center text-sm font-medium text-muted-foreground">No resource selected</p>
                   <p className="text-center text-xs text-muted-foreground/70">Click a resource on the canvas to inspect its configuration and status.</p>
                 </div>
