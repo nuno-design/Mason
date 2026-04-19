@@ -17,11 +17,11 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn("antialiased", "font-sans", inter.variable)}
-      style={{ background: "#161722" }}
+      style={{ background: "#1e1f2e" }}
     >
       <head>
         <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#161722" />
+        <meta name="theme-color" content="#1e1f2e" />
       </head>
       <body className="bg-background text-foreground">
         <ThemeProvider>
