@@ -73,9 +73,12 @@ function ProjectContent() {
     <main className="flex h-svh flex-col overflow-hidden">
       {/* Mobile viewport gate */}
       <div className="flex h-svh flex-col items-center justify-center px-6 text-center md:hidden">
-        <Monitor className="size-7 text-muted-foreground/50" />
-        <p className="mt-3 text-sm font-medium text-muted-foreground">Desktop only</p>
-        <p className="mt-1.5 text-[14px] text-muted-foreground/70">Mason is designed for desktop. Please open this on a larger screen.</p>
+        <div className="relative w-[172px] overflow-hidden rounded-xl">
+          <img src="/assets/raodies.gif" alt="" className="w-full grayscale" />
+          <div className="absolute inset-0 bg-background mix-blend-color" />
+          <div className="absolute inset-0 bg-background/30" />
+        </div>
+        <p className="mt-6 text-[18px] text-muted-foreground">Bhai, desktop only 🙏</p>
       </div>
 
       <div className="hidden h-full flex-col md:flex">

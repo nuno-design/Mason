@@ -172,7 +172,7 @@ export function DotGridInfraBg() {
     }
 
     function preventGesture(e: Event) { e.preventDefault() }
-    function preventTouch(e: TouchEvent) { if (e.touches.length <= 2) e.preventDefault() }
+    function preventTouch(e: TouchEvent) { if (e.touches.length >= 2) e.preventDefault() }
 
     el.addEventListener("wheel", onWheel, { passive: false })
     el.addEventListener("gesturestart", preventGesture)
