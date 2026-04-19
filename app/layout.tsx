@@ -17,8 +17,9 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn("antialiased", "font-sans", inter.variable)}
+      style={{ colorScheme: "dark" }}
     >
-      <body>
+      <body className="bg-background text-foreground">
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>
         </ThemeProvider>
