@@ -23,7 +23,7 @@ import {
 } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { type Resource } from "@/lib/data/apps"
-import { Monitor } from "lucide-react"
+import { MobileGate } from "@/components/mobile-gate"
 import React, { Suspense, useMemo, useState } from "react"
 
 type TabKey = "overview" | "resources" | "monitoring" | "insights" | "deployments" | "logs" | "settings"
@@ -70,18 +70,9 @@ function ProjectContent() {
   }
 
   return (
+    <MobileGate>
     <main className="flex h-svh flex-col overflow-hidden">
-      {/* Mobile viewport gate */}
-      <div className="flex h-svh flex-col items-center justify-center px-6 text-center md:hidden">
-        <div className="relative w-[172px] overflow-hidden rounded-xl">
-          <img src="/assets/raodies.gif" alt="" className="w-full grayscale" />
-          <div className="absolute inset-0 bg-background mix-blend-color" />
-          <div className="absolute inset-0 bg-background/30" />
-        </div>
-        <p className="mt-6 text-[18px] text-muted-foreground">Bhai, desktop only 🙏</p>
-      </div>
-
-      <div className="hidden h-full flex-col md:flex">
+      <div className="flex h-full flex-col">
       <SandboxNavbar appName={app.name} deployed />
       <div className="flex min-h-0 flex-1">
         <motion.div
@@ -135,6 +126,7 @@ function ProjectContent() {
       </div>
       </div>
     </main>
+    </MobileGate>
   )
 }
 

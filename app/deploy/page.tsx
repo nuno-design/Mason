@@ -1,6 +1,7 @@
 "use client"
 
 import { DotGridBg } from "@/components/dot-grid-bg"
+import { MobileGate } from "@/components/mobile-gate"
 import { DeployProgress, type DeployStatus } from "@/components/deploy-progress"
 import { SandboxNavbar } from "@/components/sandbox-navbar"
 import { getAppById, type Resource } from "@/lib/data/apps"
@@ -254,8 +255,10 @@ function DeployContent() {
 
 export default function DeployPage() {
   return (
-    <Suspense>
-      <DeployContent />
-    </Suspense>
+    <MobileGate>
+      <Suspense>
+        <DeployContent />
+      </Suspense>
+    </MobileGate>
   )
 }

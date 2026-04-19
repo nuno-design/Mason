@@ -13,7 +13,7 @@ function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="aqua-light"
+      defaultTheme="aqua"
       themes={[...THEMES]}
       disableTransitionOnChange
       {...props}

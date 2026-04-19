@@ -27,8 +27,7 @@ export default function AuthPage() {
   const router = useRouter()
 
   function handleAuth() {
-    const isMobile = window.innerWidth < 768
-    router.push(isMobile ? "/mobile" : "/demo")
+    router.push("/demo")
   }
 
   return (

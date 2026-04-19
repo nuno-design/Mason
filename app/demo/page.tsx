@@ -1,6 +1,7 @@
 "use client"
 
 import { DotGridBg } from "@/components/dot-grid-bg"
+import { MobileGate } from "@/components/mobile-gate"
 import { SandboxNavbar } from "@/components/sandbox-navbar"
 import { demoApps } from "@/lib/data/apps"
 import { motion } from "framer-motion"
@@ -11,6 +12,7 @@ export default function DemoPage() {
   const router = useRouter()
 
   return (
+    <MobileGate>
     <main className="relative flex min-h-svh flex-col overflow-hidden">
       <DotGridBg deadZone={{ width: 440, height: 500 }} />
       <SandboxNavbar />
@@ -62,5 +64,6 @@ export default function DemoPage() {
         </motion.div>
       </div>
     </main>
+    </MobileGate>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { DotGridBg } from "@/components/dot-grid-bg"
+import { MobileGate } from "@/components/mobile-gate"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -553,8 +554,10 @@ function PlanContent() {
 
 export default function PlanPage() {
   return (
-    <Suspense>
-      <PlanContent />
-    </Suspense>
+    <MobileGate>
+      <Suspense>
+        <PlanContent />
+      </Suspense>
+    </MobileGate>
   )
 }
